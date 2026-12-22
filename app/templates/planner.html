@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Plan Your Trip — TripMate AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">✨ Multi-Agent Trip Builder</span>
+    <h1>Tell Us About Your <span class="gradient-text">Dream Trip</span></h1>
+    <p>Write your request naturally, fill in the structured details below, or combine both — our Travel Request Agent merges everything seamlessly.</p>
+  </div>
+</section>
+
+<div class="container">
+  <form id="plannerForm" class="glass-strong planner-card" novalidate>
+    <div id="plannerError" class="alert alert-error" style="display: none;"></div>
+
+    {% if demo_mode %}
+    <div class="alert alert-info">
+      <span>💡</span>
+      <span><strong>Demo Mode Active:</strong> Realistic sample flights, hotels, and curated itineraries will be generated instantly. Add API keys in <code>.env</code> anytime to switch to live data.</span>
+    </div>
+    {% endif %}
+
+    <!-- Natural Language Input Box -->
+    <div class="nl-box">
+      <div class="nl-label">
+        <label for="natural_language_query">🤖 Describe your trip in natural language</label>
+        <span class="muted text-sm">Optional if you fill destination below</span>
+      </div>
+      <textarea
+        id="natural_language_query"
+        name="natural_language_query"
+        class="input-control"
+        placeholder="Plan a 5-day trip from Hyderabad to Goa for 2 people with a budget of ₹50,000. I like beaches, adventure activities and local food."
+      ></textarea>
+
+      <div class="example-chips">
+        <span class="muted text-sm" style="align-self: center; margin-right: 0.25rem;">Try an example:</span>
+        <button
+          type="button"
+          class="chip"
+          data-example-prompt="Plan a 5-day trip from Hyderabad to Goa for 2 people with a budget of ₹50,000. I like beaches, adventure activities and local food."
+          data-origin="Hyderabad"
+          data-destination="Goa"
+          data-days="5"
+          data-travelers="2"
+          data-budget="50000"
+          data-style="Adventure"
+          data-interests="Beaches,Adventure,Local Food"
+        >🏖️ Hyderabad → Goa (₹50,000)</button>
+
+        <button
+          type="button"
+          class="chip"
+          data-example-prompt="Plan a 4-day heritage and food getaway from Delhi to Jaipur for 2 people under ₹40,000."
+          data-origin="Delhi"
+          data-destination="Jaipur"
+          data-days="4"
+          data-travelers="2"
+          data-budget="40000"
+          data-style="Standard"
+          data-interests="Culture,Sightseeing,Local Food"
+        >🏰 Delhi → Jaipur (₹40,000)</button>
+
+        <button
+          type="button"
+          class="chip"
+          data-example-prompt="Plan a 5-day adventure trip from Bengaluru to Manali for 3 friends with a budget of ₹65,000."
+          data-origin="Bengaluru"
+          data-destination="Manali"
+          data-days="5"
+          data-travelers="3"
+          data-budget="65000"
+          data-style="Adventure"
+          data-interests="Adventure,Nature,Local Food"
+        >🏔️ Bengaluru → Manali (₹65,000)</button>
+
+        <button
+          type="button"
+          class="chip"
+          data-example-prompt="Plan a relaxing 4-day Kerala trip from Hyderabad for 2 people with a budget of ₹55,000."
+          data-origin="Hyderabad"
+          data-destination="Kerala"
+          data-days="4"
+          data-travelers="2"
+          data-budget="55000"
+          data-style="Relaxation"
+          data-interests="Nature,Relaxation,Local Food"
+        >🌴 Hyderabad → Kerala (₹55,000)</button>
+      </div>
+    </div>
+
+    <div class="form-divider">Or refine with structured details</div>
+
+    <!-- Structured Trip Inputs -->
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="origin">🛫 Starting Location</label>
+        <input id="origin" name="origin" type="text" class="input-control" placeholder="e.g., Hyderabad" />
+      </div>
+      <div class="form-group">
+        <label for="destination">📍 Destination</label>
+        <input id="destination" name="destination" type="text" class="input-control" placeholder="e.g., Goa" />
+      </div>
+      <div class="form-group">
+        <label for="travelers">👥 Number of Travellers</label>
+        <input id="travelers" name="travelers" type="number" min="1" max="20" class="input-control" placeholder="2" value="2" />
+      </div>
+    </div>
+
+    <div class="form-grid mt-2">
+      <div class="form-group">
+        <label for="start_date">📅 Travel Start Date</label>
+        <input id="start_date" name="start_date" type="date" class="input-control" />
+      </div>
+      <div class="form-group">
+        <label for="end_date">📅 Travel End Date</label>
+        <input id="end_date" name="end_date" type="date" class="input-control" />
+      </div>
+      <div class="form-group">
+        <label for="budget">💰 Travel Budget (INR ₹)</label>
+        <input id="budget" name="budget" type="number" min="1000" step="500" class="input-control" placeholder="50000" />
+      </div>
+    </div>
+
+    <!-- Travel Style Selector -->
+    <div class="form-group mt-3">
+      <label>✨ Preferred Travel Style</label>
+      <div class="style-grid">
+        <button type="button" class="style-pill" data-style="Budget">💸 Budget</button>
+        <button type="button" class="style-pill selected" data-style="Standard">⭐ Standard</button>
+        <button type="button" class="style-pill" data-style="Luxury">💎 Luxury</button>
+        <button type="button" class="style-pill" data-style="Adventure">🧗 Adventure</button>
+        <button type="button" class="style-pill" data-style="Relaxation">🧘 Relaxation</button>
+        <button type="button" class="style-pill" data-style="Family">👨‍👩‍👧 Family</button>
+      </div>
+    </div>
+
+    <!-- Interests -->
+    <div class="form-group mt-3">
+      <label>🎯 Preferred Activities &amp; Interests</label>
+      <div class="example-chips" style="margin-top: 0.25rem;">
+        <button type="button" class="chip interest-chip selected" data-interest="Beaches">🏖️ Beaches</button>
+        <button type="button" class="chip interest-chip selected" data-interest="Adventure">⚡ Adventure</button>
+        <button type="button" class="chip interest-chip selected" data-interest="Local Food">🍛 Local Food</button>
+        <button type="button" class="chip interest-chip" data-interest="Culture">🏛️ Culture</button>
+        <button type="button" class="chip interest-chip" data-interest="Sightseeing">📸 Sightseeing</button>
+        <button type="button" class="chip interest-chip" data-interest="Nature">🌿 Nature</button>
+        <button type="button" class="chip interest-chip" data-interest="Shopping">🛍️ Shopping</button>
+        <button type="button" class="chip interest-chip" data-interest="Nightlife">🎵 Nightlife</button>
+        <button type="button" class="chip interest-chip" data-interest="Relaxation">☕ Relaxation</button>
+      </div>
+    </div>
+
+    <!-- Additional Requirements -->
+    <div class="form-group mt-3">
+      <label for="additional_requirements">📝 Additional Requirements</label>
+      <input
+        id="additional_requirements"
+        name="additional_requirements"
+        type="text"
+        class="input-control"
+        placeholder="e.g., Vegetarian food options, morning flights preferred, wheelchair accessible..."
+      />
+    </div>
+
+    <div class="form-submit-row">
+      <span class="muted text-sm">🔒 API keys stay strictly server-side &middot; Workflow saved automatically with a unique <code>thread_id</code>.</span>
+      <button type="submit" class="btn btn-primary btn-lg">Plan My Trip ✨</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Support one-click preset buttons from the landing page
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const preset = (params.get("preset") || "").toLowerCase();
+    if (preset === "jaipur") {
+      document.querySelector('[data-destination="Jaipur"]')?.click();
+    } else if (preset === "manali") {
+      document.querySelector('[data-destination="Manali"]')?.click();
+    }
+  })();
+</script>
+{% endblock %}

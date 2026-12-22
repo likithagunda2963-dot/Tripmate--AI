@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}TripMate AI — Your Intelligent AI Travel Planner{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">🤖 Powered by 6 Specialised LangGraph AI Agents</span>
+      <h1><span class="gradient-text">TripMate AI</span></h1>
+      <p class="hero-tagline">Your Intelligent AI Travel Planner</p>
+      <p class="hero-subtitle">
+        Plan flights, hotels, activities, itineraries and expenses with the power of AI.
+        Describe your dream trip in plain English — our multi-agent workflow orchestrates every detail in seconds.
+      </p>
+
+      <div class="hero-cta">
+        <a href="/planner" class="btn btn-primary btn-lg">Start Planning ✨</a>
+        <a href="/results/demo-hyd-goa-01" class="btn btn-secondary btn-lg">Explore Goa Demo</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-value">6 Agents</div>
+          <div class="stat-label">LangGraph Orchestration</div>
+        </div>
+        <div>
+          <div class="stat-value">Real-Time</div>
+          <div class="stat-label">Budget Fit Analysis</div>
+        </div>
+        <div>
+          <div class="stat-value">Persistent</div>
+          <div class="stat-label">Session Checkpointing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Live Preview Card -->
+    <div class="hero-preview">
+      <div class="preview-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80"
+          alt="Goa coastal view"
+          onerror="this.style.display='none'"
+        />
+        <span class="preview-badge">✨ Featured Sample Plan</span>
+        <div class="preview-overlay">
+          <div>
+            <small style="color: #bae6fd; font-weight: 700;">HYD → GOI &middot; 5 DAYS</small>
+            <h3 style="margin: 0.15rem 0 0; font-size: 1.25rem;">Hyderabad to Goa</h3>
+          </div>
+          <span class="badge badge-emerald">Within Budget</span>
+        </div>
+      </div>
+
+      <div class="preview-mini-grid">
+        <div class="mini-tile">
+          <small>Your Budget</small>
+          <strong>₹50,000</strong>
+        </div>
+        <div class="mini-tile">
+          <small>Estimated Total</small>
+          <strong style="color: var(--emerald);">₹45,250</strong>
+        </div>
+        <div class="mini-tile">
+          <small>Best Flight</small>
+          <strong>IndiGo 6E-6412</strong>
+        </div>
+        <div class="mini-tile">
+          <small>Top Stay</small>
+          <strong>Casa Baga Boutique</strong>
+        </div>
+      </div>
+
+      <div class="agent-strip">
+        <span class="agent-chip">✓ Request Parsed</span>
+        <span class="agent-chip">✓ Flights Compared</span>
+        <span class="agent-chip">✓ Hotels Ranked</span>
+        <span class="agent-chip">✓ 5-Day Itinerary</span>
+        <span class="agent-chip">✓ Budget Checked</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Cards -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything Planned. <span class="gradient-text">Zero Guesswork.</span></h2>
+      <p>From comparing non-stop flights to mapping Morning, Afternoon, and Evening experiences around your exact budget.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="glass feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>Smart Flights</h3>
+        <p>Compares flight options via AviationStack with departure times, durations, and clear fares.</p>
+      </div>
+      <div class="glass feature-card">
+        <div class="feature-icon">🏨</div>
+        <h3>Hotel Recommendations</h3>
+        <p>Curates Budget, Recommended, and Premium stays tailored to your style and trip budget.</p>
+      </div>
+      <div class="glass feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>AI Itineraries</h3>
+        <p>Day-by-day Morning, Afternoon &amp; Evening plans with weather backups and local food spots.</p>
+      </div>
+      <div class="glass feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Smart Budgeting</h3>
+        <p>Visual expense breakdown comparing Flights, Stay, Food, Transport &amp; Activities vs your limit.</p>
+      </div>
+      <div class="glass feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>Multi-Agent AI</h3>
+        <p>Six specialised LangGraph agents collaborating over shared state with session checkpointing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6-Agent Workflow Strip -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>How Our <span class="gradient-text">Multi-Agent Workflow</span> Works</h2>
+      <p>Each specialised agent handles one stage cleanly, with automatic fallbacks so your planning never stops.</p>
+    </div>
+
+    <div class="workflow-row">
+      <div class="glass wf-step">
+        <div class="wf-num">1</div>
+        <h4>Travel Request</h4>
+        <p>Parses natural language into structured requirements</p>
+      </div>
+      <div class="glass wf-step">
+        <div class="wf-num">2</div>
+        <h4>Flight Agent</h4>
+        <p>Searches &amp; ranks routes via AviationStack</p>
+      </div>
+      <div class="glass wf-step">
+        <div class="wf-num">3</div>
+        <h4>Hotel Agent</h4>
+        <p>Finds Budget, Recommended &amp; Premium stays</p>
+      </div>
+      <div class="glass wf-step">
+        <div class="wf-num">4</div>
+        <h4>Itinerary Agent</h4>
+        <p>Builds personalised daily plans via Groq LLM</p>
+      </div>
+      <div class="glass wf-step">
+        <div class="wf-num">5</div>
+        <h4>Budget Agent</h4>
+        <p>Audits expenses &amp; flags budget fit status</p>
+      </div>
+      <div class="glass wf-step">
+        <div class="wf-num">6</div>
+        <h4>Recommendation</h4>
+        <p>Synthesizes final summary &amp; travel tips</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <a href="/architecture" class="btn btn-secondary btn-sm">Inspect Technical Architecture →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Start Inspiration -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Popular Trips to <span class="gradient-text">Try Right Now</span></h2>
+      <p>Launch a complete AI travel plan in one click or customize every preference in the planner.</p>
+    </div>
+
+    <div class="routes-grid">
+      <div class="glass route-card">
+        <div class="route-media">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" alt="Goa" onerror="this.style.display='none'" />
+          <span class="preview-badge">Beaches &amp; Adventure</span>
+        </div>
+        <div class="route-body">
+          <h3>Hyderabad → Goa (5 Days)</h3>
+          <p>2 travellers &middot; ₹50,000 budget. Water sports, Fort Aguada, sunset cruise &amp; coastal food trails.</p>
+          <a href="/results/demo-hyd-goa-01" class="btn btn-primary btn-sm" style="align-self: flex-start;">View Sample Plan ✨</a>
+        </div>
+      </div>
+
+      <div class="glass route-card">
+        <div class="route-media">
+          <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=80" alt="Jaipur" onerror="this.style.display='none'" />
+          <span class="preview-badge">Heritage &amp; Culture</span>
+        </div>
+        <div class="route-body">
+          <h3>Delhi → Jaipur (4 Days)</h3>
+          <p>2 travellers &middot; ₹40,000 budget. Royal havelis, forts, colourful bazaars &amp; Rajasthani cuisine.</p>
+          <a href="/planner?preset=jaipur" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Plan This Trip →</a>
+        </div>
+      </div>
+
+      <div class="glass route-card">
+        <div class="route-media">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80" alt="Manali" onerror="this.style.display='none'" />
+          <span class="preview-badge">Mountains &amp; Thrills</span>
+        </div>
+        <div class="route-body">
+          <h3>Bengaluru → Manali (5 Days)</h3>
+          <p>3 travellers &middot; ₹65,000 budget. Alpine peaks, riverside cafes, trekking &amp; bonfire evenings.</p>
+          <a href="/planner?preset=manali" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Plan This Trip →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

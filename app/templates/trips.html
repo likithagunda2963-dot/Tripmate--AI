@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}My Trips — TripMate AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">🧵 Checkpointed Workflow Sessions</span>
+    <h1>My Saved <span class="gradient-text">Trips</span></h1>
+    <p>Every plan is saved under a unique <code>thread_id</code> so you can reopen, review, or continue refining anytime.</p>
+  </div>
+</section>
+
+<div class="container" style="margin-bottom: 3rem;">
+  {% if error_message %}
+  <div class="alert alert-error">
+    <span>⚠️</span>
+    <span>{{ error_message }}</span>
+  </div>
+  {% endif %}
+
+  {% if trips %}
+  <div class="trips-grid">
+    {% for t in trips %}
+    <div class="glass trip-card" id="trip-card-{{ t.thread_id }}">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+        <span class="badge badge-sky">{{ t.travel_style }}</span>
+        <span class="badge {% if t.budget_status == 'Within Budget' %}badge-emerald{% elif t.budget_status == 'Slightly Over Budget' %}badge-amber{% else %}badge-rose{% endif %}">
+          {{ t.budget_status }}
+        </span>
+      </div>
+
+      <div>
+        <h3 style="margin: 0 0 0.25rem; font-size: 1.2rem;">{{ t.origin }} → {{ t.destination }}</h3>
+        <div class="muted text-sm">{{ t.headline }}</div>
+      </div>
+
+      <div class="preview-mini-grid" style="margin-bottom: 0;">
+        <div class="mini-tile">
+          <small>Dates</small>
+          <strong style="font-size: 0.84rem;">{{ t.start_date }}</strong>
+          <small>{{ t.duration_days }} days &middot; {{ t.travelers }} pax</small>
+        </div>
+        <div class="mini-tile">
+          <small>Budget / Est.</small>
+          <strong style="font-size: 0.88rem;">₹{{ t.budget | inr }}</strong>
+          <small>Est: ₹{{ t.estimated_total | inr }}</small>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem;" class="muted">
+        <span style="font-family: monospace;">ID: {{ t.thread_id }}</span>
+        <span>Created {{ t.created_at[:10] }}</span>
+      </div>
+
+      <div class="trip-card-actions">
+        <a href="/results/{{ t.thread_id }}" class="btn btn-primary btn-sm">View Trip</a>
+        <a href="/results/{{ t.thread_id }}#continue-section" class="btn btn-secondary btn-sm">Continue Planning</a>
+        <button type="button" class="btn btn-danger btn-sm" data-delete-trip="{{ t.thread_id }}" title="Delete trip">🗑</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="glass-strong" style="padding: 3rem; text-align: center;">
+    <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">🗺️</div>
+    <h3>No saved trips yet</h3>
+    <p class="muted">Start your first AI-planned journey and it will appear here automatically.</p>
+    <a href="/planner" class="btn btn-primary mt-2">Plan Your First Trip ✨</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

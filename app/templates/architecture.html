@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Technical Architecture — TripMate AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">⚙️ System Blueprint</span>
+    <h1>Multi-Agent <span class="gradient-text">Technical Architecture</span></h1>
+    <p>How FastAPI, LangGraph, LangChain, Groq LLM, AviationStack, Tavily, and PostgreSQL checkpointing collaborate cleanly.</p>
+  </div>
+</section>
+
+<div class="container" style="margin-bottom: 3rem;">
+  <!-- Visual Architecture Flow -->
+  <div class="glass-strong arch-flow">
+    <div class="arch-node highlight">
+      <strong>👤 User</strong>
+      <div class="muted text-sm">Natural language prompt or structured travel form</div>
+    </div>
+    <div class="arch-arrow">↓</div>
+
+    <div class="arch-node">
+      <strong>⚡ FastAPI REST Backend</strong>
+      <div class="muted text-sm">Pydantic validation &middot; <code>POST /api/plan-trip</code> &middot; <code>GET /api/trip/{thread_id}</code> &middot; <code>POST /continue</code></div>
+    </div>
+    <div class="arch-arrow">↓</div>
+
+    <div class="arch-node highlight">
+      <strong>🕸️ LangGraph Orchestrator</strong>
+      <div class="muted text-sm">Shared <code>TripState</code> object with error isolation &amp; fallback handling</div>
+    </div>
+    <div class="arch-arrow">↓</div>
+
+    <div class="arch-node">
+      <strong>🧠 Travel Request Agent</strong>
+      <div class="muted text-sm">Extracts destination, dates, travellers, budget &amp; preferences</div>
+    </div>
+    <div class="arch-arrow">↓</div>
+
+    <div class="arch-branches">
+      <div class="arch-branch">
+        <strong>✈️ Flight Agent</strong>
+        <small>→ AviationStack</small>
+        <div class="muted" style="font-size: 0.74rem; margin-top: 0.25rem;">Schedules, fares &amp; Demo fallback</div>
+      </div>
+      <div class="arch-branch">
+        <strong>🏨 Hotel Agent</strong>
+        <small>→ Tavily Search</small>
+        <div class="muted" style="font-size: 0.74rem; margin-top: 0.25rem;">Budget, Recommended &amp; Premium</div>
+      </div>
+      <div class="arch-branch">
+        <strong>🗺️ Itinerary Agent</strong>
+        <small>→ Groq LLM (LangChain)</small>
+        <div class="muted" style="font-size: 0.74rem; margin-top: 0.25rem;">Morning / Afternoon / Evening</div>
+      </div>
+      <div class="arch-branch">
+        <strong>💰 Budget Agent</strong>
+        <small>→ Smart Audit Engine</small>
+        <div class="muted" style="font-size: 0.74rem; margin-top: 0.25rem;">6 categories &amp; status flag</div>
+      </div>
+      <div class="arch-branch">
+        <strong>⭐ Recommendation</strong>
+        <small>→ Groq LLM Synthesis</small>
+        <div class="muted" style="font-size: 0.74rem; margin-top: 0.25rem;">Summary, picks &amp; travel tips</div>
+      </div>
+    </div>
+
+    <div class="arch-arrow">↓</div>
+    <div class="arch-node">
+      <strong>🗄️ PostgreSQL Checkpoint Store</strong>
+      <div class="muted text-sm">Persists workflow state by unique <code>thread_id</code> (SQLite fallback when offline)</div>
+    </div>
+    <div class="arch-arrow">↓</div>
+
+    <div class="arch-node highlight">
+      <strong>✨ Final Travel Plan &rarr; Web Interface</strong>
+      <div class="muted text-sm">Responsive Jinja2 Glassmorphism Dashboard with Chart.js visuals</div>
+    </div>
+  </div>
+
+  <!-- Live Integration Status (Safe, No Secrets Exposed) -->
+  <section class="mt-3">
+    <h2 style="font-family: var(--font-display); margin: 0 0 0.5rem;">Live Service Status</h2>
+    <p class="muted text-sm" style="margin: 0;">Secret API keys remain strictly in server environment variables and are never exposed to the browser.</p>
+
+    <div class="health-grid">
+      {% for key, svc in services.items() %}
+      <div class="glass" style="padding: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <strong>{{ svc.name }}</strong>
+          {% if svc.mode in ['live', 'postgresql'] %}
+          <span class="badge badge-emerald">{{ svc.mode | upper }}</span>
+          {% else %}
+          <span class="badge badge-amber">{{ svc.mode | upper }}</span>
+          {% endif %}
+        </div>
+        <div class="muted text-sm">{{ svc.role }}</div>
+        {% if svc.model %}
+        <div class="text-sm mt-1" style="color: #bae6fd;">Model: {{ svc.model }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- API Reference Quick Card -->
+  <section class="mt-3">
+    <div class="glass" style="padding: 1.5rem;">
+      <h3 style="margin: 0 0 0.75rem;">REST API Endpoints</h3>
+      <div class="log-row">
+        <span class="badge badge-emerald">POST</span>
+        <code>/api/plan-trip</code>
+        <span class="muted text-sm">Execute the 6-agent workflow and save session</span>
+        <span class="muted text-sm">JSON</span>
+      </div>
+      <div class="log-row">
+        <span class="badge badge-sky">GET</span>
+        <code>/api/trip/{thread_id}</code>
+        <span class="muted text-sm">Retrieve a previously generated travel plan</span>
+        <span class="muted text-sm">JSON</span>
+      </div>
+      <div class="log-row">
+        <span class="badge badge-purple">POST</span>
+        <code>/api/trip/{thread_id}/continue</code>
+        <span class="muted text-sm">Refine an existing checkpointed trip session</span>
+        <span class="muted text-sm">JSON</span>
+      </div>
+      <div class="log-row">
+        <span class="badge badge-sky">GET</span>
+        <code>/api/trips</code>
+        <span class="muted text-sm">List all saved trip sessions ordered by latest</span>
+        <span class="muted text-sm">JSON</span>
+      </div>
+      <div class="log-row" style="border-bottom: none;">
+        <span class="badge badge-sky">GET</span>
+        <code>/api/health</code>
+        <span class="muted text-sm">Inspect app health and safe integration modes</span>
+        <span class="muted text-sm">JSON</span>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
